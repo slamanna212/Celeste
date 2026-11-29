@@ -19,7 +19,7 @@
   "dependencies": {
     "@celeste/shared": "workspace:*",
     "@fastify/cookie": "^11.1.5",
-    "@fastify/static": "^10.1.11",
+    "@fastify/static": "^10.1.12",
     "discord.js": "^14.28.1",
     "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
@@ -30,11 +30,11 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "files": [
     "dist",
