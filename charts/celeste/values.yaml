@@ -22,6 +22,11 @@ youtube:
       enabled: false # needs AKV celeste-yt-oauth-refresh-token (burner Google account)
     poToken:
       enabled: false # needs AKV celeste-yt-po-token and celeste-yt-visitor-data; only affects WEB clients
+  ytdlp: # used only when backend=ytdlp
+    # Args LavaSrc passes to yt-dlp (via the resolver) to get the stream URL Lavalink plays. Empty = LavaSrc default.
+    # The resolver allowlist must accept every flag here. Don't pin a player client to dodge 403s: YouTube flips
+    # which client works (visionos 403'd 2026-10-14, mweb 2026-10-15). resolver.playbackFallbackClients handles it.
+    customPlaybackArgs: []
 
 bot:
   image:
@@ -52,7 +57,8 @@ lavalink:
   javaOptions: "-Xmx768m"
   countryCode: US # Spotify / Apple Music catalogue country
   appleMusic:
-    enabled: true # false renders applemusic: false and omits the token (the token must be JWT-shaped or Lavalink will not boot)
+    enabled: true # false renders applemusic: false and omits the token
+    tokenFromSecret: false # false: LavaSrc scrapes the token from music.apple.com at boot and on expiry (needs egress). true: use AKV celeste-applemusic-token (must be JWT-shaped or Lavalink will not boot)
   readOnlyRootFilesystem: true # emptyDirs for plugins, logs and /tmp; baked plugins are copied in by an init container
   resources:
     requests:
@@ -79,6 +85,9 @@ resolver: # rendered only when youtube.backend=ytdlp
   execTimeoutSeconds: 30
   maxConcurrency: 8
   allowedUrlHosts: "youtube.com,youtu.be"
+  # Playback calls: the resolver test-fetches the stream URL and, on a 403, retries yt-dlp with these
+  # player clients in order ("default" = yt-dlp's own choice). Empty string disables the check.
+  playbackFallbackClients: "default,mweb"
   logLevel: info
   resources:
     requests:
@@ -179,3 +188,11 @@ metrics:
     enabled: false
     interval: 30s
     labels: {} # e.g. release: kube-prometheus-stack
+  # Grafana dashboard ConfigMap for the kube-prometheus-stack / grafana chart dashboard sidecar.
+  # Metric panels need serviceMonitor.enabled; log panels read Loki (shipped by the cluster's log agent, not this chart).
+  grafanaDashboard:
+    enabled: false
+    namespace: "" # empty = release namespace (needs sidecar.dashboards.searchNamespace covering it, e.g. ALL)
+    labels:
+      grafana_dashboard: "1" # must match the sidecar's dashboards.label / labelValue
+    folder: "" # non-empty sets the grafana_folder annotation (needs sidecar.dashboards.folderAnnotation)

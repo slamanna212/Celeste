@@ -16,6 +16,10 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # Node 24 is the fleet standard (.nvmrc = 24); @types/node must not run ahead of the runtime.
+      - dependency-name: '@types/node'
+        versions: ['>=25']
 
   # Includes yt-dlp and the bgutil-ytdlp-pot-provider plugin. The bgutil sidecar
   # image version (chart value) must be bumped together with the pip plugin.
@@ -39,10 +43,20 @@ updates:
     directory: /apps/bot
     schedule:
       interval: weekly
+    ignore:
+      # apps/bot/Dockerfile pins node:24-slim and .nvmrc is 24. No Node 26 yet.
+      - dependency-name: 'node'
+        versions: ['>=25']
+
   - package-ecosystem: docker
     directory: /apps/resolver
     schedule:
       interval: weekly
+    ignore:
+      # apps/resolver/Dockerfile pins python:3.12-slim by digest and CI tests 3.12.
+      - dependency-name: 'python'
+        versions: ['>=3.13']
+
   - package-ecosystem: docker
     directory: /images/lavalink
     schedule:
