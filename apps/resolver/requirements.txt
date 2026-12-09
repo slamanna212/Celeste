@@ -1,6 +1,6 @@
-# Runtime pins. Keep yt-dlp-ejs equal to what yt-dlp[default] requires (verified: 0.8.0 for yt-dlp 2026.8.19).
+# Runtime pins. Keep yt-dlp-ejs equal to what yt-dlp[default] requires (verified: 0.9.0 for yt-dlp 2026.12.6).
 # The "pin" extra pins yt-dlp's own transitive deps (requests, urllib3, websockets, ...).
-yt-dlp[default,pin]==2026.11.23
+yt-dlp[default,pin]==2026.12.6
 yt-dlp-ejs==0.9.0
 # Must equal the bgutil sidecar image tag (chart value resolver.bgutilVersion).
 # The Dockerfile overrides this line with --build-arg BGUTIL_VERSION.
