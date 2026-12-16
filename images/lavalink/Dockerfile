@@ -20,7 +20,7 @@ RUN mkdir -p /out/plugins \
 
 # ---- final image: upstream Lavalink (glibc / Debian-Ubuntu jammy, NOT alpine)
 # 4.2.2 index digest resolved 2026-10 via `docker buildx imagetools inspect`.
-FROM ghcr.io/lavalink-devs/lavalink:4.2.2@sha256:87ae53e60dc147c9dddb28e126ce503a26bc8d1477ed8d99543614677882afff
+FROM ghcr.io/lavalink-devs/lavalink:4.3.0@sha256:8fa81eeb4d7599536a4dfc2a4f1faab1b963280f63ae8c96805bc48672a85a8d
 
 # Upstream user is lavalink (uid/gid 322) and stays the runtime user.
 # Plugins dir (Lavalink default ./plugins == /opt/Lavalink/plugins) holds LavaSrc.
