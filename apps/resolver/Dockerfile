@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # python:3.12-slim (glibc), pinned by digest (resolved from Docker Hub 2026-10-14).
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 # Deno binary from the official image (glibc build). yt-dlp's `pin-deno` extra pins 2.9.5; yt-dlp
 # needs >= 2.3.0 (EJS wiki).
