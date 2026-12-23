@@ -18,11 +18,11 @@
   },
   "dependencies": {
     "@celeste/shared": "workspace:*",
-    "@fastify/cookie": "^11.1.5",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/static": "^10.1.12",
     "discord.js": "^14.28.1",
     "drizzle-orm": "^0.45.4",
-    "fastify": "^5.12.9",
+    "fastify": "^5.12.10",
     "lavalink-client": "^2.11.2",
     "pino": "^10.4.0",
     "postgres": "^3.4.9",
