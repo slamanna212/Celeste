@@ -5,6 +5,6 @@ yt-dlp-ejs==0.9.0
 # Must equal the bgutil sidecar image tag (chart value resolver.bgutilVersion).
 # The Dockerfile overrides this line with --build-arg BGUTIL_VERSION.
 bgutil-ytdlp-pot-provider==2.0.2
-fastapi==0.168.3
+fastapi==0.168.5
 uvicorn==0.58.0
 prometheus-client==0.27.0
